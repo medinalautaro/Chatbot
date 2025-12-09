@@ -1,4 +1,3 @@
-# cv_chatbot.py
 import os
 from dotenv import load_dotenv
 from pathlib import Path
@@ -14,11 +13,9 @@ PINECONE_API_KEY    = os.environ["PINECONE_API_KEY"]
 GROQ_API_KEY        = os.environ["GROQ_API_KEY"]
 PINECONE_INDEX_NAME = os.environ.get("PINECONE_INDEX_NAME", "cv-index")
 
-# 1) Inicializar clientes
 pc = Pinecone(api_key=PINECONE_API_KEY)
 groq_client = Groq(api_key=GROQ_API_KEY)
 
-# 2) Cargar modelo de embeddings (Jina v2 small en)
 print("Cargando modelo de embeddings Jina...")
 embedding_model = SentenceTransformer("jinaai/jina-embeddings-v2-small-en")
 EMB_DIM = embedding_model.get_sentence_embedding_dimension()
